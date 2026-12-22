@@ -2,6 +2,8 @@
 
 A tile-based game written in C for the 42 graphics project. Collect every coin, avoid the monsters, then step through the open door. The counter shows how many moves you've made.
 
+![So Long gameplay](docs/screenshots/01.png)
+
 ## Build and play on macOS
 
 You need a C compiler, Make, and the macOS OpenGL version of MiniLibX. The game links against AppKit and OpenGL and uses macOS key codes.
@@ -48,3 +50,11 @@ Use at most 43 columns and 24 rows. Each tile is 60 × 60 pixels. Enclose the ma
 - `make clean` removes object files.
 - `make fclean` also removes both executables.
 - `make re` cleans and rebuilds the default executable.
+
+## Screenshots and artwork
+
+![So Long on December 31, 2023 at 3:21 AM](docs/screenshots/02.png)
+
+![So Long on December 31, 2023 at 3:23 AM](docs/screenshots/03.png)
+
+[Early screenshot](docs/screenshots/early.png) · [Original artwork](Graphic/) · [In-game sprites](sym/)
