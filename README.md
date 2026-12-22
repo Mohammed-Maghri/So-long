@@ -1,14 +1,50 @@
-# So-long
-It's Time to create a 2D Game >> :)
-It’s time for you to create a basic computer graphics project!
-so long will help you improve your skills in the following areas: window management,
-event handling, colors, textures, and so forth.
-You are going to use the school graphical library: the MiniLibX! This library was
-developed internally and includes basic necessary tools to open a window, create images
-and deal with keyboard and mouse events.
-The other goals are similar to every other goal for this first year: being rigorous, level
-up in C programming, use basic algorithms, do some information research, and so forth.
+# So Long
 
-<img width="2554" alt="Screen Shot 2024-01-02 at 8 25 16 PM" src="https://github.com/MohammedMaghri/So-long/assets/135870538/e62e6584-ab66-4065-bd0b-c42289c05e88">
-<img width="2554" alt="Screen Shot 2023-12-31 at 3 21 19 AM" src="https://github.com/MohammedMaghri/So-long/assets/135870538/46b3180c-d942-4c75-b799-2ca52c3a90b8">
-<img width="2554" alt="Screen Shot 2023-12-31 at 3 23 29 AM" src="https://github.com/MohammedMaghri/So-long/assets/135870538/08e20a08-e442-4c31-9fdb-d5da029417db">
+A tile-based game written in C for the 42 graphics project. Collect every coin, avoid the monsters, then step through the open door. The counter shows how many moves you've made.
+
+## Build and play on macOS
+
+You need a C compiler, Make, and the macOS OpenGL version of MiniLibX. The game links against AppKit and OpenGL and uses macOS key codes.
+
+If you have the MiniLibX source, run `make` in its directory first. Then run these commands from the root of this repository, replacing the path with the directory containing `mlx.h` and `libmlx.a`.
+
+```sh
+make MLX_DIR=/path/to/minilibx
+./so_long maps/map2.ber
+```
+
+If the header and library are installed in `/usr/local/include` and `/usr/local/lib`, plain `make` works. Start the game from the project root so it can find the sprites in `sym/`.
+
+Use **WASD** or the **arrow keys** to move one tile. Press **Esc** or **Q** to quit. Monsters move when you move. Touching a monster ends the game.
+
+Start with `map2.ber`. Move up twice to collect the coin, then down three times to exit. Try `map1.ber` for a small level with a monster, or `map3.ber` and `map.ber` for larger mazes.
+
+## Create a map
+
+Save a rectangular text file with a `.ber` extension and Unix line endings. This example fits in five columns and four rows.
+
+```text
+11111
+1P0C1
+100E1
+11111
+```
+
+| Tile | Meaning |
+| --- | --- |
+| `1` | Wall |
+| `0` | Floor |
+| `P` | Player start, exactly one |
+| `C` | Coin, at least one |
+| `E` | Exit, exactly one |
+| `X` | Optional monster |
+
+Use at most 43 columns and 24 rows. Each tile is 60 × 60 pixels. Enclose the map in walls and leave no blank rows. The game checks that the player can reach every coin and the exit without crossing walls, monsters, or the locked door.
+
+## Make targets
+
+- `make` builds `so_long`, including monsters, animation, and the move counter.
+- `make bonus` builds the same game as `so_long_bonus`.
+- `make clean` removes object files.
+- `make fclean` also removes both executables.
+- `make re` cleans and rebuilds the default executable.
